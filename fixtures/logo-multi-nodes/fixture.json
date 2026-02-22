@@ -1,0 +1,39 @@
+{
+    "name": "Logo Multi-Nodes",
+    "description": "The autoflow logo with multi-node compositing — 2x KSampler, PorterDuffImageComposite, blend modes",
+    "workflow": "workflow.json",
+    "node_info": "node-info.json",
+    "requires_server": true,
+    "bypass_types": [
+        "PreviewImage"
+    ],
+    "edits": {
+        "SaveImage.filename_prefix": "autoflow_logo-multi"
+    },
+    "expected": {
+        "output_image_count": 1
+    },
+    "examples": [
+        {
+            "title": "Dot-access, choices, and multi-instance widgets",
+            "code": [
+                "from autoflow import Flow",
+                "f = Flow('autoflow-test-suite/fixtures/logo-multi-nodes/workflow.json')",
+                "",
+                "# Dot-access to widget values",
+                "f.nodes.PorterDuffImageComposite.mode           # → 'DST_OVER'",
+                "f.nodes.PorterDuffImageComposite.mode.choices()  # → ['ADD', 'CLEAR', 'DARKEN', ...]",
+                "",
+                "# Multi-instance KSampler — each has its own seed",
+                "f.nodes.KSampler[0].seed  # → 696969",
+                "f.nodes.KSampler[1].seed  # → 199184876762933",
+                "",
+                "# Edit filename based on current blend mode",
+                "f.nodes.SaveImage.filename_prefix = f'blend_{f.nodes.PorterDuffImageComposite.mode}'",
+                "",
+                "# Submit and get the rendered logo",
+                "sub = f.submit()"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Logo Basic",
+    "description": "The autoflow logo — single KSampler, basic SD1.5 workflow",
+    "workflow": "workflow.json",
+    "node_info": "node-info.json",
+    "requires_server": true,
+    "edits": {
+        "SaveImage.filename_prefix": "autoflow_logo-basic"
+    },
+    "expected": {
+        "output_image_count": 1
+    }
+}
